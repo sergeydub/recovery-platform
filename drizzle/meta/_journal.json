@@ -8,6 +8,20 @@
       "when": 1793071780668,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797485502668,
+      "tag": "0001_template_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797485504636,
+      "tag": "0002_template_rules",
+      "breakpoints": true
     }
   ]
 }

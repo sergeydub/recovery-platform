@@ -44,7 +44,13 @@ async function upsertOrganizationRow(
 
 async function upsertUserRow(
   tx: Tx,
-  user: { clerkUserId: string; email: string; name: string | null },
+  user: {
+    clerkUserId: string;
+    email: string;
+    name: string | null;
+    // Only the user's own events carry it; membership events leave it alone.
+    isTemplateAuthor?: boolean;
+  },
   { keepExisting = false }: UpsertOptions = {},
 ) {
   const [row] = await tx
@@ -54,7 +60,11 @@ async function upsertUserRow(
       target: users.clerkUserId,
       set: keepExisting
         ? { email: sql`${users.email}` }
-        : { email: user.email, name: user.name },
+        : {
+            email: user.email,
+            name: user.name,
+            isTemplateAuthor: user.isTemplateAuthor,
+          },
     })
     .returning({ id: users.id });
   return row.id;
@@ -93,6 +103,8 @@ export async function upsertUser(db: Db, user: UserJSON) {
       clerkUserId: user.id,
       email,
       name: fullName(user.first_name, user.last_name),
+      // Granted in the Clerk dashboard: public metadata {"template_author": true}.
+      isTemplateAuthor: user.public_metadata?.template_author === true,
     }),
   );
 }
