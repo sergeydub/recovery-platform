@@ -164,7 +164,7 @@ The provider's catalogue of templates, organized by type of event. This is the a
 
 | # | Requirement | Priority |
 | --- | --- | --- |
-| TPL-1 | A template author creates a template with a name, type of event, sector, description and guidance for when to use it. | Must |
+| TPL-1 | A template author creates a template with a name, optional type of event, sector, description and guidance for when to use it. | Must |
 | TPL-2 | Types of event are a managed list. Initial set, for schools: school shooting, death of a student or staff member, suicide, natural disaster. | Must |
 | TPL-3 | A template is a list of tasks grouped into phases, for example First hour, First day, Days 2 to 3, First week, Reopening. | Must |
 | TPL-4 | Each task has a title, guidance text, the recovery role that owns it, a time it is due as an offset from the start, a required or optional flag, and who is notified. | Must |

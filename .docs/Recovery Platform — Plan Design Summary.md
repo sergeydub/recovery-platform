@@ -12,7 +12,7 @@ A template holds phases, a phase holds tasks, and a site copies it as its plan. 
 
 ```mermaid
 flowchart TB
-  subgraph Template["Template: one per type of event, in numbered versions"]
+  subgraph Template["Template: in numbered versions"]
     subgraph Phase["Phase: a stretch of time, such as First hour or First day"]
       subgraph Task["Task: one action, one owner, one due time"]
         Sub["Sub-task: a task inside a task, one level deep"]
@@ -20,7 +20,7 @@ flowchart TB
       end
     end
   end
-  Template --> Type["Type of event: what happened"]
+  Template -.-> Type["Type of event: optional grouping"]
   Task --> Role["Recovery role: who owns the task"]
   Task --> Notif["Notifications: who is told, and when"]
   Task --> Lib["Library content: sample wording"]
@@ -35,7 +35,7 @@ The task is the center of the design. Everything above it groups tasks, and ever
 
 | Block | What it is | Who makes it |
 | --- | --- | --- |
-| Type of event | What happened, such as a violent death on campus or a missing student. A catch-all type, Other, covers events with no type of their own. | Provider |
+| Type of event | What happened, such as a violent death on campus or a missing student. Types group templates; a template can go without one. | Provider |
 | Template | The expert’s general plan for one type of event, which sites copy | Provider |
 | Phase | A stretch of time that groups tasks, such as First hour | Provider, adjusted by the site |
 | Task | One action with one owner and one due time | Provider, adjusted by the site |
@@ -52,7 +52,7 @@ The task is the center of the design. Everything above it groups tasks, and ever
 
 ### Inside a template
 
-- A template is written for one type of event. A type of event can have more than one template. Types are a flat list that ends with Other.
+- A template can be given one type of event, which groups it with others. The type is optional, and a type can have more than one template. Types are a flat list with no built-in entries.
 - A template holds phases, in order. A phase holds tasks, in order.
 - A task is owned by one recovery role. A role can own many tasks.
 - A task can hold sub-tasks, one level deep. A sub-task takes its parent’s owner and due time unless given its own.

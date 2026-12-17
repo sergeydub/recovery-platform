@@ -45,8 +45,8 @@ Terms are grouped by area. The requirements that use them are in the [product sp
 
 | Term | Meaning |
 | --- | --- |
-| Type of event | What happened. Each template is written for one type. Examples: violent death on campus, suicide on campus, unexpected or accidental death on campus, suicide off campus, unexpected or accidental death off campus, missing student. A catch-all type, Other, covers the rest. |
-| Template | A general plan written by the provider for one type of event, for sites to copy. Published in numbered versions. |
+| Type of event | What happened. Types group templates; a template can have one type or none. Examples: violent death on campus, suicide on campus, unexpected or accidental death on campus, suicide off campus, unexpected or accidental death off campus, missing student. There is no built-in type. |
+| Template | A general plan written by the provider, usually for one type of event, for sites to copy. Published in numbered versions. |
 | Plan | A site's own copy of a template, adapted to its people and resources. |
 | Phase | A named group of tasks by time, such as First hour or Days 2 to 3. |
 | Task | One action in a template or plan. Owned by one recovery role and due at a set time after the start. |

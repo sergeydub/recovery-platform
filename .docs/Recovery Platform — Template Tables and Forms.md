@@ -14,7 +14,7 @@ Settled on 16 December 2026. The words follow version 2 of the terminology.
 - In a template and in a plan, a due time is an offset from the start. When a plan is started, each task gets an absolute date and time.
 - A template author is a provider user with a special permission in Clerk, and belongs to no host organization.
 - Templates and plans have separate tables. Templates are visible to every host organization; a plan is visible to one. This document covers the template tables only.
-- Types of event are a flat list with a catch-all, Other.
+- Types of event are a flat list that only groups templates. A template can go without a type, and there is no built-in type.
 
 ## At a glance
 
@@ -42,14 +42,13 @@ The tables follow the conventions already in `lib/db/schema.ts`: a `uuid` primar
 
 ### event\_types
 
-The managed list of what can happen. It is flat, with one type per template, and includes a catch-all type named Other that cannot be archived. Replaces the `incident_type` enum in today’s schema.
+The managed list of what can happen. It is flat, starts empty, and exists to group templates: a template has one type or none. Replaces the `incident_type` enum in today’s schema.
 
 | Column | Type | Notes |
 | --- | --- | --- |
 | name | text, unique, required | “Missing student” |
 | description | text | Shown when a coordinator chooses what happened |
-| position | integer, required | Order in lists. Other is always last. |
-| is\_catch\_all | boolean, default false | True for Other only |
+| position | integer, required | Order in lists |
 | archived\_at | timestamptz | Set instead of deleting; hides the type from new templates |
 
 ### recovery\_roles
@@ -70,7 +69,7 @@ The identity of a template. Its content lives in its versions.
 
 | Column | Type | Notes |
 | --- | --- | --- |
-| event\_type\_id | uuid, FK event\_types, required | One type of event per template |
+| event\_type\_id | uuid, FK event\_types | Optional. The type that groups this template, if any. |
 | name | text, required | “Violent death on campus — recovery” |
 | summary | text | One or two sentences for the catalogue |
 | when\_to\_use | text | Guidance on when this template applies |
@@ -191,7 +190,6 @@ Attaches a library item to a task or sub-task.
 | Version numbers are unique within a template | Unique index on (template\_id, version\_number) |
 | Order is stable | Unique index on (parent, position), deferred so a reorder can swap positions in one transaction |
 | Nothing in a published version changes | Trigger that rejects insert, update and delete under a version whose status is not draft |
-| The catch-all type of event stays | Trigger that rejects archiving or deleting it |
 
 ### Rules the application enforces
 
@@ -241,7 +239,7 @@ The template studio is a provider-only area with four screens. The editor is scr
 | Name | Text | Yes | Up to 80 characters. Unique. | event\_types.name |
 | Description | Text area | No | Up to 300 characters | event\_types.description |
 
-Archive replaces delete once a template uses the type. Other can be renamed but not archived.
+Archive replaces delete once a template uses the type.
 
 ### 2. Recovery role
 
@@ -259,7 +257,7 @@ Used to create a template and, later, to edit its details from the editor’s he
 | Field | Control | Required | Rules | Saved to |
 | --- | --- | --- | --- | --- |
 | Name | Text | Yes | Up to 120 characters | templates.name |
-| Type of event | Select | Yes | From event\_types, not archived. Cannot change after the first publish. | templates.event\_type\_id |
+| Type of event | Select | No | From event\_types, not archived, or “No type”. Can change at any time. | templates.event\_type\_id |
 | Summary | Text area | No | Up to 300 characters | templates.summary |
 | When to use | Text area | No | Up to 1,000 characters | templates.when\_to\_use |
 | Start from | Radio: empty, standard phases, copy of another template | On create only | Standard phases adds First hour, First day, Days 2 to 3, First week, Reopening | Creates the draft version and its phases |
